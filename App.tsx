@@ -227,6 +227,20 @@ function supprimer(id: number) {
     <Text>En attente</Text>
   </Pressable>
 </View>
+       {idModification !== null && (
+              <Pressable
+                style={styles.AnnulerButton}
+    onPress={() => {
+      setIdModification(null);
+      setLibelle('');
+      setMontant('');
+      setCategorie('Cours');
+      setMessage('');
+    }}
+  >
+    <Text style={styles.buttonText}>Annuler</Text>
+  </Pressable>
+ )}
 <FlatList
   style={{ width: '100%' }}
   data={depensesAffichees}
@@ -266,20 +280,8 @@ function supprimer(id: number) {
       >
         <Text style={styles.buttonText}>Supprimer</Text>
             </Pressable>
-            {idModification !== null && (
-              <Pressable
-                style={styles.AnnulerButton}
-    onPress={() => {
-      setIdModification(null);
-      setLibelle('');
-      setMontant('');
-      setCategorie('Cours');
-      setMessage('');
-    }}
-  >
-    <Text style={styles.buttonText}>Annuler</Text>
-  </Pressable>
-)}
+      
+)
     </View>
   )}
 />
